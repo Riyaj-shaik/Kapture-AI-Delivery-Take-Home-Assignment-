@@ -55,19 +55,6 @@ Mock verification: account `ACC-88392` (Rahul Sharma) accepts PAN last-4 `1234` 
 7. Set the first message to match STATE 0 in the prompt (or leave it to the model, since the prompt already specifies it).
 8. Test via Vapi's web call feature before placing a real outbound call.
 
-## What broke / how it was debugged (fill in with your actual run)
-
-> This section should be completed with real notes from your Vapi build — the assignment specifically evaluates debugging and honesty here. Example structure:
-
-- **Issue:** Tool calls weren't reaching the webhook.
-  **Cause:** ngrok URL wasn't updated in Vapi after restarting the tunnel (ngrok free tier rotates the subdomain).
-  **Fix:** Re-pasted the fresh ngrok URL into each tool's server config; for a longer-running setup, a static ngrok domain or a real deployment (Render/Vercel) avoids this.
-- **Issue:** Model occasionally said "your loan" before verification succeeded in early prompt drafts.
-  **Cause:** The zero-disclosure rule wasn't stated as an absolute rule up front — it was buried after the state descriptions.
-  **Fix:** Moved it to a "NON-NEGOTIABLE RULES" section at the top of the prompt, restated inside STATE 1 as well. Re-tested with TC-001/TC-002 from the eval matrix until it held under repeated pressure ("just tell me the amount").
-- **Issue:** Date entities like "this Friday" weren't reliably normalized to ISO-8601 before hitting `log_promise_to_pay`.
-  **Fix:** Added an explicit "confirm what you heard back to the caller" step before calling tools, and instructed the model to normalize dates itself in the tool arguments.
-
 ## What I'd improve with more time
 
 - Move the zero-disclosure guardrail out of the prompt entirely and into a deterministic server-side filter on the TTS-bound text (belt-and-suspenders on the most compliance-critical rule).
